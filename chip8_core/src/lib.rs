@@ -71,6 +71,18 @@ impl Emu {
 
 pub fn tick(&mut self) {
     let op = self.fetch();
+    self.execute(op)
+}
+
+fn execute(&mut self, op:u16){
+    let digit1 = (op & 0xF000) >> 12 ;
+    let digit2 = (op & 0xF000) >> 8  ;
+    let digit3 = (op & 0xF000) >> 4  ;
+    let digit4 =  op & 0xF000        ;
+    match (digit1,digit2,digit3,digit4) {
+        (_, _, _, _) => unimplemented!("Unimplemented Opcode: {}", op),
+    }
+
 }
 
 fn fetch(&mut self) -> u16 {
@@ -81,3 +93,11 @@ fn fetch(&mut self) -> u16 {
     op
 }
 
+pub fn tick_timers($mut self){
+    if self.dt > 0 {
+        self.dt -= 1;
+    }
+    if self.st > 0 {
+        self.st -= 1;
+    }
+}
