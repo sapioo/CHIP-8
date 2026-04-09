@@ -24,7 +24,7 @@ const FONTSET: [u8; FONTSET_SIZE] = [
 0xF0, 0x80, 0x80, 0x80, 0xF0, // C
 0xE0, 0x90, 0x90, 0x90, 0xE0, // D
 0xF0, 0x80, 0xF0, 0x80, 0xF0, // E
-0xF0, 0x80, 0xF0, 0x80, 0x80 // F
+0xF0, 0x80, 0xF0, 0x80, 0x80  // F
 ];
 
 pub struct Emu{
@@ -43,7 +43,7 @@ pub struct Emu{
 
 impl Emu {
     pub fn new() -> Self{
-        Self{
+        let mut new_emu = Self{
             pc:     START_ADDR,
             ram:    [0; RAM_SIZE],
             screen: [false; SCREEN_WIDTH*SCREEN_HEIGHT],
@@ -54,7 +54,10 @@ impl Emu {
             sp:     0,
             st:     0,
             dt:     0,
-        }
+        };
+        new_emu.ram[..FONTSET_SIZE].copy_from_slice(&FONTSET);
+
+        new_emu
     } 
     fn push(&mut self, val: u16){
         self.stack[self.sp as usize] = val;
@@ -65,3 +68,4 @@ impl Emu {
         self.stack[self.sp as usize] 
     }
 }
+
